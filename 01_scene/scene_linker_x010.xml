@@ -1,0 +1,546 @@
+<mujoco model="test_cube">
+  <!-- 平台自带的最小测试场景:一块 10 cm 方块(STL 网格)挂在竖直转轴上,由速度执行器驱动;一个小球从空中落下。
+       用途:秒级启动、验证 网格 / 指令话题 / 关节状态 / 自由体位姿 / IMU / 相机(RGB + 深度)/ 雷达(LaserScan + PointCloud2)七条路径。 -->
+  <compiler angle="radian" meshdir="assets"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0" active="0"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <mesh name="fc69fa3f3f3c099be4e1c70db12f1042" content_type="model/obj" file="r6ef2dc3aade5f8211e8e11614d0cff52/fc69fa3f3f3c099be4e1c70db12f1042.obj"/>
+    <mesh name="37c0071478f76a0a5d527a8cb99c7d90" content_type="model/stl" file="r6ef2dc3aade5f8211e8e11614d0cff52/37c0071478f76a0a5d527a8cb99c7d90.stl"/>
+    <mesh name="L1_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L1_Link.stl"/>
+    <mesh name="L2_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L2_Link.stl"/>
+    <mesh name="L3_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L3_Link.stl"/>
+    <mesh name="L4_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L4_Link.stl"/>
+    <mesh name="L5_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L5_Link.stl"/>
+    <mesh name="L6_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L6_Link.stl"/>
+    <mesh name="L7_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L7_Link.stl"/>
+    <mesh name="L8_Link" content_type="model/stl" file="rbd03ebf4ebf83c6a6a64754454bc520a/L8_Link.stl"/>
+    <mesh name="L1_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L1_Link.stl"/>
+    <mesh name="L2_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L2_Link.stl"/>
+    <mesh name="L3_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L3_Link.stl"/>
+    <mesh name="L4_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L4_Link.stl"/>
+    <mesh name="L5_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L5_Link.stl"/>
+    <mesh name="L6_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L6_Link.stl"/>
+    <mesh name="L7_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L7_Link.stl"/>
+    <mesh name="L8_Link_1vjxsv" content_type="model/stl" file="r412d237980e3167577d7aece10f7aedb/L8_Link.stl"/>
+    <mesh name="610309267839dc3370c71d1df73655d1_m1" content_type="model/obj" file="hand_left/610309267839dc3370c71d1df73655d1_m1.obj"/>
+    <mesh name="610309267839dc3370c71d1df73655d1_m2" content_type="model/obj" file="hand_left/610309267839dc3370c71d1df73655d1_m2.obj"/>
+    <mesh name="610309267839dc3370c71d1df73655d1_m3" content_type="model/obj" file="hand_left/610309267839dc3370c71d1df73655d1_m3.obj"/>
+    <mesh name="610309267839dc3370c71d1df73655d1_m4" content_type="model/obj" file="hand_left/610309267839dc3370c71d1df73655d1_m4.obj"/>
+    <mesh name="610309267839dc3370c71d1df73655d1_m5" content_type="model/obj" file="hand_left/610309267839dc3370c71d1df73655d1_m5.obj"/>
+    <mesh name="610309267839dc3370c71d1df73655d1_m6" content_type="model/obj" file="hand_left/610309267839dc3370c71d1df73655d1_m6.obj"/>
+    <mesh name="610309267839dc3370c71d1df73655d1_m7" content_type="model/obj" file="hand_left/610309267839dc3370c71d1df73655d1_m7.obj"/>
+    <mesh name="hand_base_link" content_type="model/stl" file="hand_left/hand_base_link.stl"/>
+    <mesh name="41d3bf5f7407ad7e64994bf137602aac" content_type="model/obj" file="hand_left/41d3bf5f7407ad7e64994bf137602aac.obj"/>
+    <mesh name="thumb_metacarpals_base2" content_type="model/stl" file="hand_left/thumb_metacarpals_base2.stl"/>
+    <mesh name="49de60978f4ac285e7393199e3a50383_m1" content_type="model/obj" file="hand_left/49de60978f4ac285e7393199e3a50383_m1.obj"/>
+    <mesh name="49de60978f4ac285e7393199e3a50383_m2" content_type="model/obj" file="hand_left/49de60978f4ac285e7393199e3a50383_m2.obj"/>
+    <mesh name="thumb_metacarpals" content_type="model/stl" file="hand_left/thumb_metacarpals.stl"/>
+    <mesh name="13c0725e41e06a8ae58ed8fba800f81a_m1" content_type="model/obj" file="hand_left/13c0725e41e06a8ae58ed8fba800f81a_m1.obj"/>
+    <mesh name="13c0725e41e06a8ae58ed8fba800f81a_m2" content_type="model/obj" file="hand_left/13c0725e41e06a8ae58ed8fba800f81a_m2.obj"/>
+    <mesh name="thumb_distal" content_type="model/stl" file="hand_left/thumb_distal.stl"/>
+    <mesh name="58d0b327e46c4c83a6664c1981192ffc_m1" content_type="model/obj" file="hand_left/58d0b327e46c4c83a6664c1981192ffc_m1.obj"/>
+    <mesh name="58d0b327e46c4c83a6664c1981192ffc_m2" content_type="model/obj" file="hand_left/58d0b327e46c4c83a6664c1981192ffc_m2.obj"/>
+    <mesh name="index_proximal" content_type="model/stl" file="hand_left/index_proximal.stl"/>
+    <mesh name="6fb573a1e1966d763e5637881df9afe5_m1" content_type="model/obj" file="hand_left/6fb573a1e1966d763e5637881df9afe5_m1.obj"/>
+    <mesh name="6fb573a1e1966d763e5637881df9afe5_m2" content_type="model/obj" file="hand_left/6fb573a1e1966d763e5637881df9afe5_m2.obj"/>
+    <mesh name="index_distal" content_type="model/stl" file="hand_left/index_distal.stl"/>
+    <mesh name="bcf7187462a3269102bdab3f9d41fd33_m1" content_type="model/obj" file="hand_left/bcf7187462a3269102bdab3f9d41fd33_m1.obj"/>
+    <mesh name="bcf7187462a3269102bdab3f9d41fd33_m2" content_type="model/obj" file="hand_left/bcf7187462a3269102bdab3f9d41fd33_m2.obj"/>
+    <mesh name="middle_proximal" content_type="model/stl" file="hand_left/middle_proximal.stl"/>
+    <mesh name="f280b1fbc8b34c21221204a24db9f391_m1" content_type="model/obj" file="hand_left/f280b1fbc8b34c21221204a24db9f391_m1.obj"/>
+    <mesh name="f280b1fbc8b34c21221204a24db9f391_m2" content_type="model/obj" file="hand_left/f280b1fbc8b34c21221204a24db9f391_m2.obj"/>
+    <mesh name="middle_distal" content_type="model/stl" file="hand_left/middle_distal.stl"/>
+    <mesh name="fc44e78d5e7c77cf3c738d7277de4d91_m1" content_type="model/obj" file="hand_left/fc44e78d5e7c77cf3c738d7277de4d91_m1.obj"/>
+    <mesh name="fc44e78d5e7c77cf3c738d7277de4d91_m2" content_type="model/obj" file="hand_left/fc44e78d5e7c77cf3c738d7277de4d91_m2.obj"/>
+    <mesh name="ring_proximal" content_type="model/stl" file="hand_left/ring_proximal.stl"/>
+    <mesh name="42bdbbd8f482c96fe536b1c8c18d6784_m1" content_type="model/obj" file="hand_left/42bdbbd8f482c96fe536b1c8c18d6784_m1.obj"/>
+    <mesh name="42bdbbd8f482c96fe536b1c8c18d6784_m2" content_type="model/obj" file="hand_left/42bdbbd8f482c96fe536b1c8c18d6784_m2.obj"/>
+    <mesh name="ring_distal" content_type="model/stl" file="hand_left/ring_distal.stl"/>
+    <mesh name="e996a6fb7de44a1ef0110ab53b0cb1d8_m1" content_type="model/obj" file="hand_left/e996a6fb7de44a1ef0110ab53b0cb1d8_m1.obj"/>
+    <mesh name="e996a6fb7de44a1ef0110ab53b0cb1d8_m2" content_type="model/obj" file="hand_left/e996a6fb7de44a1ef0110ab53b0cb1d8_m2.obj"/>
+    <mesh name="pinky_proximal" content_type="model/stl" file="hand_left/pinky_proximal.stl"/>
+    <mesh name="0d300f6e0f005dc25c09d97e6e776f24_m1" content_type="model/obj" file="hand_left/0d300f6e0f005dc25c09d97e6e776f24_m1.obj"/>
+    <mesh name="0d300f6e0f005dc25c09d97e6e776f24_m2" content_type="model/obj" file="hand_left/0d300f6e0f005dc25c09d97e6e776f24_m2.obj"/>
+    <mesh name="pinky_distal" content_type="model/stl" file="hand_left/pinky_distal.stl"/>
+    <mesh name="4d01cc156084b14b48d93e7b0e4aa4e0_m1" content_type="model/obj" file="hand_right/4d01cc156084b14b48d93e7b0e4aa4e0_m1.obj"/>
+    <mesh name="4d01cc156084b14b48d93e7b0e4aa4e0_m2" content_type="model/obj" file="hand_right/4d01cc156084b14b48d93e7b0e4aa4e0_m2.obj"/>
+    <mesh name="4d01cc156084b14b48d93e7b0e4aa4e0_m3" content_type="model/obj" file="hand_right/4d01cc156084b14b48d93e7b0e4aa4e0_m3.obj"/>
+    <mesh name="4d01cc156084b14b48d93e7b0e4aa4e0_m4" content_type="model/obj" file="hand_right/4d01cc156084b14b48d93e7b0e4aa4e0_m4.obj"/>
+    <mesh name="4d01cc156084b14b48d93e7b0e4aa4e0_m5" content_type="model/obj" file="hand_right/4d01cc156084b14b48d93e7b0e4aa4e0_m5.obj"/>
+    <mesh name="4d01cc156084b14b48d93e7b0e4aa4e0_m6" content_type="model/obj" file="hand_right/4d01cc156084b14b48d93e7b0e4aa4e0_m6.obj"/>
+    <mesh name="4d01cc156084b14b48d93e7b0e4aa4e0_m7" content_type="model/obj" file="hand_right/4d01cc156084b14b48d93e7b0e4aa4e0_m7.obj"/>
+    <mesh name="hand_base_link_2" content_type="model/stl" file="hand_right/hand_base_link_2.stl"/>
+    <mesh name="86f7b1e703297eed7543dd95edb20235" content_type="model/obj" file="hand_right/86f7b1e703297eed7543dd95edb20235.obj"/>
+    <mesh name="thumb_metacarpals_base2_2" content_type="model/stl" file="hand_right/thumb_metacarpals_base2_2.stl"/>
+    <mesh name="8e99fcb0cb2ef83d9cfce3ab95b59ad7_m1" content_type="model/obj" file="hand_right/8e99fcb0cb2ef83d9cfce3ab95b59ad7_m1.obj"/>
+    <mesh name="8e99fcb0cb2ef83d9cfce3ab95b59ad7_m2" content_type="model/obj" file="hand_right/8e99fcb0cb2ef83d9cfce3ab95b59ad7_m2.obj"/>
+    <mesh name="thumb_metacarpals_2" content_type="model/stl" file="hand_right/thumb_metacarpals_2.stl"/>
+    <mesh name="bb9765a21a7231e44c8ac715990832cc_m1" content_type="model/obj" file="hand_right/bb9765a21a7231e44c8ac715990832cc_m1.obj"/>
+    <mesh name="bb9765a21a7231e44c8ac715990832cc_m2" content_type="model/obj" file="hand_right/bb9765a21a7231e44c8ac715990832cc_m2.obj"/>
+    <mesh name="thumb_distal_2" content_type="model/stl" file="hand_right/thumb_distal_2.stl"/>
+    <mesh name="2dcffdf5b9b334b6d2de7d3b6a899465_m1" content_type="model/obj" file="hand_right/2dcffdf5b9b334b6d2de7d3b6a899465_m1.obj"/>
+    <mesh name="2dcffdf5b9b334b6d2de7d3b6a899465_m2" content_type="model/obj" file="hand_right/2dcffdf5b9b334b6d2de7d3b6a899465_m2.obj"/>
+    <mesh name="index_proximal_2" content_type="model/stl" file="hand_right/index_proximal_2.stl"/>
+    <mesh name="17d0472b62f224f6726f7d081c10d628_m1" content_type="model/obj" file="hand_right/17d0472b62f224f6726f7d081c10d628_m1.obj"/>
+    <mesh name="17d0472b62f224f6726f7d081c10d628_m2" content_type="model/obj" file="hand_right/17d0472b62f224f6726f7d081c10d628_m2.obj"/>
+    <mesh name="index_distal_2" content_type="model/stl" file="hand_right/index_distal_2.stl"/>
+    <mesh name="e32bcc9b84713522e713ca6abe33e96c_m1" content_type="model/obj" file="hand_right/e32bcc9b84713522e713ca6abe33e96c_m1.obj"/>
+    <mesh name="e32bcc9b84713522e713ca6abe33e96c_m2" content_type="model/obj" file="hand_right/e32bcc9b84713522e713ca6abe33e96c_m2.obj"/>
+    <mesh name="middle_proximal_2" content_type="model/stl" file="hand_right/middle_proximal_2.stl"/>
+    <mesh name="a5d303bbb1f9dc8107a46514c7148e32_m1" content_type="model/obj" file="hand_right/a5d303bbb1f9dc8107a46514c7148e32_m1.obj"/>
+    <mesh name="a5d303bbb1f9dc8107a46514c7148e32_m2" content_type="model/obj" file="hand_right/a5d303bbb1f9dc8107a46514c7148e32_m2.obj"/>
+    <mesh name="middle_distal_2" content_type="model/stl" file="hand_right/middle_distal_2.stl"/>
+    <mesh name="762ee67314006c18854c791f8de9203c_m1" content_type="model/obj" file="hand_right/762ee67314006c18854c791f8de9203c_m1.obj"/>
+    <mesh name="762ee67314006c18854c791f8de9203c_m2" content_type="model/obj" file="hand_right/762ee67314006c18854c791f8de9203c_m2.obj"/>
+    <mesh name="ring_proximal_2" content_type="model/stl" file="hand_right/ring_proximal_2.stl"/>
+    <mesh name="7fe4a860ca0d11915fe30ad8d0cc2910_m1" content_type="model/obj" file="hand_right/7fe4a860ca0d11915fe30ad8d0cc2910_m1.obj"/>
+    <mesh name="7fe4a860ca0d11915fe30ad8d0cc2910_m2" content_type="model/obj" file="hand_right/7fe4a860ca0d11915fe30ad8d0cc2910_m2.obj"/>
+    <mesh name="ring_distal_2" content_type="model/stl" file="hand_right/ring_distal_2.stl"/>
+    <mesh name="1690c0cc85255e2a8c10a4f62986e2e7_m1" content_type="model/obj" file="hand_right/1690c0cc85255e2a8c10a4f62986e2e7_m1.obj"/>
+    <mesh name="1690c0cc85255e2a8c10a4f62986e2e7_m2" content_type="model/obj" file="hand_right/1690c0cc85255e2a8c10a4f62986e2e7_m2.obj"/>
+    <mesh name="pinky_proximal_2" content_type="model/stl" file="hand_right/pinky_proximal_2.stl"/>
+    <mesh name="acbd2bf06cb73e36da3b134b461eecc2_m1" content_type="model/obj" file="hand_right/acbd2bf06cb73e36da3b134b461eecc2_m1.obj"/>
+    <mesh name="acbd2bf06cb73e36da3b134b461eecc2_m2" content_type="model/obj" file="hand_right/acbd2bf06cb73e36da3b134b461eecc2_m2.obj"/>
+    <mesh name="pinky_distal_2" content_type="model/stl" file="hand_right/pinky_distal_2.stl"/>
+    <material name="r6ef2dc_link_57d50b5359_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="r412d23_link_1e3eaa25be_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="rbd03eb_link_bb39bffa1a_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="rbd03eb_link_2127fb7303_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="rbd03eb_link_0f894f30cb_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="rbd03eb_link_a23aaed6cb_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="rbd03eb_link_f7f917aba6_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="rbd03eb_link_5374d914fa_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="rbd03eb_link_6f608c6b6f_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="r412d23_link_c57f07225b_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="r412d23_link_e7aafdfff4_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="r412d23_link_0eec1a8eb6_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="r412d23_link_c610da48be_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="r412d23_link_23d347f4be_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <mesh name="m_1" file="1_23df1637.obj"/>
+    <texture name="1_color_a71dc530" type="2d" file="assets/1_color_a71dc530.png" nchannel="4" colorspace="sRGB"/>
+    <material name="prop1_geom_mat" rgba="1 1 1 1" shininess="0.9570313671875" texture="1_color_a71dc530"/>
+    <mesh name="m_2" file="2_d943118d.obj"/>
+    <texture name="2_color_a1d85930" type="2d" file="assets/2_color_a1d85930.png" nchannel="4" colorspace="sRGB"/>
+    <material name="prop1_geom2_mat" rgba="1 1 1 1" shininess="0.9570313671875" texture="2_color_a1d85930"/>
+    <mesh name="m_3" file="3_4cd5c6a3.obj"/>
+    <texture name="3_color_6a579bbe" type="2d" file="assets/3_color_6a579bbe.png" nchannel="4" colorspace="sRGB"/>
+    <material name="prop1_geom3_mat" rgba="1 1 1 1" shininess="0.9570313671875" texture="3_color_6a579bbe"/>
+    <mesh name="m_4" file="4_e7245b9d.obj"/>
+    <texture name="4_color_5da658c0" type="2d" file="assets/4_color_5da658c0.png" nchannel="4" colorspace="sRGB"/>
+    <material name="prop1_geom4_mat" rgba="1 1 1 1" shininess="0.9570313671875" texture="4_color_5da658c0"/>
+    <material name="box_mat" class="rabo_mat_wood" rgba="1 0 0 1"/>
+    <material name="box_zunb8c_mat" class="rabo_mat_wood" rgba="0.8546 1 0 1"/>
+    <material name="box_500x0j_mat" class="rabo_mat_wood" rgba="0 0 1 1"/>
+    <material name="r412d23_link_8230418260_visual_mat" class="rabo_mat_stainless" rgba="1 1 1 1"/>
+    <material name="box_500x0j_nqt79r_cfkxq3_mat" class="rabo_mat_wood" rgba="0 1 0 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" diffuse="3 3 3" type="directional"/>
+
+    <!-- 转轴上的方块:spin/cmd(velocity,rad/s)驱动 -->
+
+    <!-- 几根柱子给雷达当靶子 -->
+
+
+    <!-- 自由落体的小球:启动即能看到运动、reset 后回到空中 -->
+    <body name="r6ef2dc_link_57d50b5359" pos="-0.03 0 1.2515" quat="1 0 0 0">
+      <inertial pos="0.000910054 1.4293e-05 -0.483021" quat="0.999693 5.52736e-06 0.0247731 7.29019e-05" mass="10.8967" diaginertia="0.242492 0.242046 0.103742"/>
+      <geom name="r6ef2dc_link_57d50b5359_visual" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="fc69fa3f3f3c099be4e1c70db12f1042" material="r6ef2dc_link_57d50b5359_visual_mat"/>
+      <geom name="r6ef2dc_link_57d50b5359_collision" type="mesh" rgba="0.8 0.8 0.8 1" mesh="fc69fa3f3f3c099be4e1c70db12f1042" group="3" contype="0" conaffinity="0"/>
+      <geom name="r6ef2dc_link_51c0c9fe2b_visual" pos="0.0629 0 0.2945" quat="0.988771 0 0.149438 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0220703 0.0220703 0.0220703 1" density="0" mesh="37c0071478f76a0a5d527a8cb99c7d90"/>
+      <geom name="r6ef2dc_link_51c0c9fe2b_collision" size="0.015 0.05 0.015" pos="0.103279 0 0.255841" quat="0.988771 0 0.149438 0" type="box" rgba="0.0220703 0.0220703 0.0220703 1" group="3" contype="0" conaffinity="0"/>
+    </body>
+    <body name="rbd03eb_link_13df66db66" pos="-0.03 -0.004 1.255" quat="-1.73205103e-7 0 0 1">
+      <geom name="rbd03eb_link_13df66db66_visual" size="0.01" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.2 1" density="0"/>
+      <geom name="rbd03eb_link_13df66db66_collision" size="0.01" rgba="0.1 0.1 0.2 1" group="3"/>
+      <body name="rbd03eb_link_bb39bffa1a" pos="0 0.16 0">
+        <inertial pos="0.002356 0.0538143 0.000104522" quat="0.717241 0.696821 -0.00164984 -0.00172194" mass="1.39972" diaginertia="0.00114446 0.000691525 0.000654833"/>
+        <joint name="arm_right_J1" range="-2.28 3.85" actuatorfrcrange="-1000 1000" damping="0.05" frictionloss="0.01" axis="0 1 0"/>
+        <geom name="rbd03eb_link_bb39bffa1a_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L1_Link" material="rbd03eb_link_bb39bffa1a_visual_mat"/>
+        <geom name="rbd03eb_link_bb39bffa1a_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L1_Link" group="3"/>
+        <body name="rbd03eb_link_2127fb7303" pos="0 0.058 0">
+          <inertial pos="0.00161842 8.17587e-06 -0.079574" quat="0.999509 0.000372628 0.00131084 0.0312885" mass="1.1421" diaginertia="0.000999538 0.000929323 0.00049087"/>
+          <joint name="arm_right_J2" range="-3.3 0.17" actuatorfrcrange="-80 80" axis="-1 0 0"/>
+          <geom name="rbd03eb_link_2127fb7303_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L2_Link" material="rbd03eb_link_2127fb7303_visual_mat"/>
+          <geom name="rbd03eb_link_2127fb7303_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L2_Link" group="3"/>
+          <body name="rbd03eb_link_0f894f30cb" pos="-2.5018e-05 0 -0.123">
+            <inertial pos="0.000181281 0.00124931 -0.128549" quat="0.712506 -0.000422415 0.000907722 0.701665" mass="1.27984" diaginertia="0.00163154 0.00158094 0.000344144"/>
+            <joint name="arm_right_J3" range="-2.79 2.79" actuatorfrcrange="-36 36"/>
+            <geom name="rbd03eb_link_0f894f30cb_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L3_Link" material="rbd03eb_link_0f894f30cb_visual_mat"/>
+            <geom name="rbd03eb_link_0f894f30cb_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L3_Link" group="3"/>
+            <body name="rbd03eb_link_a23aaed6cb" pos="2.4267e-05 0 -0.1621">
+              <inertial pos="-3.38229e-06 0.000778424 -0.0846001" quat="0.617602 -0.000189504 0.00102045 0.78649" mass="0.935504" diaginertia="0.000525138 0.00050724 0.000333983"/>
+              <joint name="arm_right_J4" range="-2.15 2.15" actuatorfrcrange="-36 36" axis="0 -1 0"/>
+              <geom name="rbd03eb_link_a23aaed6cb_visual" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L4_Link" material="rbd03eb_link_a23aaed6cb_visual_mat"/>
+              <geom name="rbd03eb_link_a23aaed6cb_collision" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L4_Link" group="3"/>
+              <body name="rbd03eb_link_f7f917aba6" pos="0 0 -0.124">
+                <inertial pos="-7.89671e-05 0.00127706 -0.0361223" quat="0.717372 0.00420524 -0.0011587 0.696677" mass="0.298012" diaginertia="0.000385047 0.000356305 0.000101726"/>
+                <joint name="arm_right_J5" range="-2.79 2.79" actuatorfrcrange="-36 36"/>
+                <geom name="rbd03eb_link_f7f917aba6_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L5_Link" material="rbd03eb_link_f7f917aba6_visual_mat"/>
+                <geom name="rbd03eb_link_f7f917aba6_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L5_Link" group="3"/>
+                <body name="rbd03eb_link_5374d914fa" pos="0 0 -0.0881">
+                  <inertial pos="0.00423271 -0.00438647 -0.0324824" quat="0.71855 -0.0344811 -0.0365341 0.693659" mass="0.344326" diaginertia="0.00023393 0.000195304 0.000100503"/>
+                  <joint name="arm_right_J6" range="-1.69 1.69" actuatorfrcrange="-18 18" axis="0 -1 0"/>
+                  <geom name="rbd03eb_link_5374d914fa_visual" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L6_Link" material="rbd03eb_link_5374d914fa_visual_mat"/>
+                  <geom name="rbd03eb_link_5374d914fa_collision" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L6_Link" group="3"/>
+                  <body name="rbd03eb_link_6f608c6b6f" pos="-2.6563e-05 0 -0.0655">
+                    <inertial pos="-0.00330527 2.71843e-07 -0.0202596" quat="0.999959 1.56119e-05 0.000461435 0.00904369" mass="0.143371" diaginertia="6.99235e-05 5.4965e-05 4.40382e-05"/>
+                    <joint name="arm_right_J7" range="-1.69 1.69" actuatorfrcrange="-18 18" axis="-1 0 0"/>
+                    <geom name="rbd03eb_link_6f608c6b6f_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L7_Link" material="rbd03eb_link_6f608c6b6f_visual_mat"/>
+                    <geom name="rbd03eb_link_6f608c6b6f_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L7_Link" group="3"/>
+                    <geom name="rbd03eb_link_071d899fc9_collision" pos="2.5732e-05 0 -0.06" quat="0.000796327 0 0 1" type="mesh" rgba="0.0220703 0.0220703 0.0220703 1" mesh="L8_Link" group="3"/>
+                  <body name="rcd72e2_link_88a3e0c332" pos="-0.00087261 3.11756e-10 -0.0523" quat="-0.014129759 0.70696536 -0.70696583 -0.014129759">
+                    <inertial pos="-0.00160321 0.000358463 0.0538003" quat="0.999267 -0.0369342 -0.00667783 0.00753493" mass="0.0674008" diaginertia="5.22457e-05 3.34005e-05 2.27714e-05"/>
+                    <geom name="rcd72e2_link_88a3e0c332_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0156863 0.0156863 1" density="0" mesh="4d01cc156084b14b48d93e7b0e4aa4e0_m1"/>
+                    <geom name="rcd72e2_link_88a3e0c332_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.231373 0.231373 0.231373 1" density="0" mesh="4d01cc156084b14b48d93e7b0e4aa4e0_m2"/>
+                    <geom name="rcd72e2_link_88a3e0c332_visual_3" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0313726 0.0588235 0.156863 1" density="0" mesh="4d01cc156084b14b48d93e7b0e4aa4e0_m3"/>
+                    <geom name="rcd72e2_link_88a3e0c332_visual_4" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.819608 0.819608 0.819608 1" density="0" mesh="4d01cc156084b14b48d93e7b0e4aa4e0_m4"/>
+                    <geom name="rcd72e2_link_88a3e0c332_visual_5" pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0196078 0.0196078 0.0196078 1" density="0" mesh="4d01cc156084b14b48d93e7b0e4aa4e0_m5"/>
+                    <geom name="rcd72e2_link_88a3e0c332_visual_6" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.670588 0.670588 0.670588 1" density="0" mesh="4d01cc156084b14b48d93e7b0e4aa4e0_m6"/>
+                    <geom name="rcd72e2_link_88a3e0c332_visual_7" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="4d01cc156084b14b48d93e7b0e4aa4e0_m7"/>
+                    <geom name="rcd72e2_link_88a3e0c332_collision" type="mesh" rgba="0.4 0.4 0.4 1" mesh="hand_base_link_2" group="3"/>
+                    <body name="rcd72e2_link_68812fca0e" pos="0.011508 0.022975 0.032794">
+                    <inertial pos="0.00162796 0.00276672 -0.00184228" quat="0.958659 0.114181 -0.0354588 -0.258221" mass="0.00138591" diaginertia="5.49427e-08 4.70357e-08 2.7769e-08"/>
+                    <joint name="rh_thumb_cmc_yaw" range="-0.1 1.46" actuatorfrcrange="-100 100" damping="0.1" axis="0 0 -1"/>
+                    <geom name="rcd72e2_link_68812fca0e_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0117647 0.0117647 0.0117647 1" density="0" mesh="86f7b1e703297eed7543dd95edb20235"/>
+                    <geom name="rcd72e2_link_68812fca0e_collision" type="mesh" rgba="0.0117647 0.0117647 0.0117647 1" mesh="thumb_metacarpals_base2_2" group="3"/>
+                    <body name="rcd72e2_link_545a2564ca" pos="0.0061649 0.010678 -0.004891" quat="0.4192 -0.472029 -0.272524 -0.726079">
+                    <inertial pos="4.24921e-05 -1.67886e-05 0.0228342" quat="0.687228 -0.164921 -0.164643 0.688049" mass="0.0123382" diaginertia="1.76758e-06 1.16101e-06 8.78264e-07"/>
+                    <joint name="rh_thumb_cmc_pitch" range="-0.1 0.68" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_545a2564ca_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0313726 0.0588235 0.156863 1" density="0" mesh="8e99fcb0cb2ef83d9cfce3ab95b59ad7_m1"/>
+                    <geom name="rcd72e2_link_545a2564ca_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0156863 0.0156863 1" density="0" mesh="8e99fcb0cb2ef83d9cfce3ab95b59ad7_m2"/>
+                    <geom name="rcd72e2_link_545a2564ca_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0156863 0.0156863 1" mesh="thumb_metacarpals_2" group="3"/>
+                    <body name="rcd72e2_link_5ae49a3236" pos="0.0037776 0 0.045368">
+                    <inertial pos="-0.00413691 -4.54843e-07 0.0230097" quat="0.999397 9.12706e-06 -0.0347342 -8.13325e-06" mass="0.00763303" diaginertia="1.31047e-06 1.22457e-06 2.72295e-07"/>
+                    <joint name="rh_thumb_ip" range="-0.1 1.18" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_5ae49a3236_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="bb9765a21a7231e44c8ac715990832cc_m1"/>
+                    <geom name="rcd72e2_link_5ae49a3236_visual_2" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="bb9765a21a7231e44c8ac715990832cc_m2"/>
+                    <geom name="rcd72e2_link_5ae49a3236_collision" type="mesh" rgba="0.4 0.4 0.4 1" mesh="thumb_distal_2" group="3"/>
+                    </body>
+                    </body>
+                    </body>
+                    <body name="rcd72e2_link_4c1784aa25" pos="0.0024758 0.02419 0.098779" quat="0.999657 -0.026177 0 0">
+                    <inertial pos="-0.00208666 -4.8965e-06 0.0172737" quat="0.993795 0.000369213 -0.111225 0.0007939" mass="0.00253179" diaginertia="2.75761e-07 2.72916e-07 7.58316e-08"/>
+                    <joint name="rh_index_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_4c1784aa25_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="2dcffdf5b9b334b6d2de7d3b6a899465_m1"/>
+                    <geom name="rcd72e2_link_4c1784aa25_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="2dcffdf5b9b334b6d2de7d3b6a899465_m2"/>
+                    <geom name="rcd72e2_link_4c1784aa25_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="index_proximal_2" group="3"/>
+                    <body name="rcd72e2_link_a2f4f6b186" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.0065894 -4.59977e-06 0.0194434" quat="0.97709 0.000756952 0.212768 0.00487986" mass="0.00376787" diaginertia="3.74403e-07 3.65131e-07 7.19711e-08"/>
+                    <joint name="rh_index_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_a2f4f6b186_visual_1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="17d0472b62f224f6726f7d081c10d628_m1"/>
+                    <geom name="rcd72e2_link_a2f4f6b186_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="17d0472b62f224f6726f7d081c10d628_m2"/>
+                    <geom name="rcd72e2_link_a2f4f6b186_collision" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="index_distal_2" group="3"/>
+                    </body>
+                    </body>
+                    <body name="rcd72e2_link_10b3cae1da" pos="0.00052576 0.00634 0.1027">
+                    <inertial pos="-0.00208661 -4.93452e-06 0.0172737" quat="0.993795 0.000375852 -0.111225 0.000731327" mass="0.00253175" diaginertia="2.75761e-07 2.72915e-07 7.58309e-08"/>
+                    <joint name="rh_middle_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_10b3cae1da_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="e32bcc9b84713522e713ca6abe33e96c_m1"/>
+                    <geom name="rcd72e2_link_10b3cae1da_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="e32bcc9b84713522e713ca6abe33e96c_m2"/>
+                    <geom name="rcd72e2_link_10b3cae1da_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="middle_proximal_2" group="3"/>
+                    <body name="rcd72e2_link_511486cf47" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.0065894 -4.58857e-06 0.0194435" quat="0.97709 0.000755208 0.212768 0.00486939" mass="0.00376786" diaginertia="3.74402e-07 3.6513e-07 7.19708e-08"/>
+                    <joint name="rh_middle_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_511486cf47_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="a5d303bbb1f9dc8107a46514c7148e32_m1"/>
+                    <geom name="rcd72e2_link_511486cf47_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="a5d303bbb1f9dc8107a46514c7148e32_m2"/>
+                    <geom name="rcd72e2_link_511486cf47_collision" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="middle_distal_2" group="3"/>
+                    </body>
+                    </body>
+                    <body name="rcd72e2_link_82f7d1d40a" pos="0.0010258 -0.011135 0.098767" quat="0.999657 0.026177 0 0">
+                    <inertial pos="-0.00208654 -4.98539e-06 0.0172737" quat="0.993795 0.000384813 -0.111226 0.000649852" mass="0.00253171" diaginertia="2.7576e-07 2.72915e-07 7.58301e-08"/>
+                    <joint name="rh_ring_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_82f7d1d40a_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="762ee67314006c18854c791f8de9203c_m1"/>
+                    <geom name="rcd72e2_link_82f7d1d40a_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="762ee67314006c18854c791f8de9203c_m2"/>
+                    <geom name="rcd72e2_link_82f7d1d40a_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="ring_proximal_2" group="3"/>
+                    <body name="rcd72e2_link_b10c8fa93e" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.0065894 -4.56629e-06 0.0194435" quat="0.97709 0.00075186 0.21277 0.00484872" mass="0.00376784" diaginertia="3.744e-07 3.65127e-07 7.197e-08"/>
+                    <joint name="rh_ring_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_b10c8fa93e_visual_1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="7fe4a860ca0d11915fe30ad8d0cc2910_m1"/>
+                    <geom name="rcd72e2_link_b10c8fa93e_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="7fe4a860ca0d11915fe30ad8d0cc2910_m2"/>
+                    <geom name="rcd72e2_link_b10c8fa93e_collision" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="ring_distal_2" group="3"/>
+                    </body>
+                    </body>
+                    <body name="rcd72e2_link_657eca24a5" pos="0.0024758 -0.028372 0.092741" quat="0.999048 0.0436192 0 0">
+                    <inertial pos="-0.00208649 -5.02315e-06 0.0172737" quat="0.993795 0.0003914 -0.111226 0.000590247" mass="0.00253167" diaginertia="2.7576e-07 2.72914e-07 7.58294e-08"/>
+                    <joint name="rh_pinky_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_657eca24a5_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="1690c0cc85255e2a8c10a4f62986e2e7_m1"/>
+                    <geom name="rcd72e2_link_657eca24a5_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="1690c0cc85255e2a8c10a4f62986e2e7_m2"/>
+                    <geom name="rcd72e2_link_657eca24a5_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="pinky_proximal_2" group="3"/>
+                    <body name="rcd72e2_link_96bd30482c" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.0065894 -4.55268e-06 0.0194435" quat="0.97709 0.000749893 0.21277 0.00483566" mass="0.00376783" diaginertia="3.74398e-07 3.65126e-07 7.19694e-08"/>
+                    <joint name="rh_pinky_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="rcd72e2_link_96bd30482c_visual_1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="acbd2bf06cb73e36da3b134b461eecc2_m1"/>
+                    <geom name="rcd72e2_link_96bd30482c_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="acbd2bf06cb73e36da3b134b461eecc2_m2"/>
+                    <geom name="rcd72e2_link_96bd30482c_collision" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="pinky_distal_2" group="3"/>
+                    </body>
+                    </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="r412d23_link_c7c36cf32f" pos="-0.03 0.004 1.255" euler="0 0 0">
+      <geom name="r412d23_link_c7c36cf32f_visual" size="0.01" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.2 1" density="0"/>
+      <geom name="r412d23_link_c7c36cf32f_collision" size="0.01" rgba="0.1 0.1 0.2 1" group="3"/>
+      <body name="r412d23_link_8230418260" pos="0 0.16 0">
+        <inertial pos="0.002356 0.0538143 0.000104522" quat="0.717241 0.696821 -0.00164984 -0.00172194" mass="1.39972" diaginertia="0.00114446 0.000691525 0.000654833"/>
+        <joint name="arm_left_J1" range="-2.28 3.85" actuatorfrcrange="-1000 1000" damping="0.05" frictionloss="0.01" axis="0 1 0"/>
+        <geom name="r412d23_link_8230418260_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L1_Link_1vjxsv" material="r412d23_link_8230418260_visual_mat"/>
+        <geom name="r412d23_link_8230418260_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L1_Link_1vjxsv" group="3"/>
+        <body name="r412d23_link_1e3eaa25be" pos="0 0.058 0">
+          <inertial pos="0.00161842 8.17587e-06 -0.079574" quat="0.999509 0.000372628 0.00131084 0.0312885" mass="1.1421" diaginertia="0.000999538 0.000929323 0.00049087"/>
+          <joint name="arm_left_J2" range="-3.3 0.17" actuatorfrcrange="-80 80" axis="-1 0 0"/>
+          <geom name="r412d23_link_1e3eaa25be_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L2_Link_1vjxsv" material="r412d23_link_1e3eaa25be_visual_mat"/>
+          <geom name="r412d23_link_1e3eaa25be_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L2_Link_1vjxsv" group="3"/>
+          <body name="r412d23_link_c57f07225b" pos="-2.5018e-05 0 -0.123">
+            <inertial pos="0.000181281 0.00124931 -0.128549" quat="0.712506 -0.000422415 0.000907722 0.701665" mass="1.27984" diaginertia="0.00163154 0.00158094 0.000344144"/>
+            <joint name="arm_left_J3" range="-2.79 2.79" actuatorfrcrange="-36 36"/>
+            <geom name="r412d23_link_c57f07225b_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L3_Link_1vjxsv" material="r412d23_link_c57f07225b_visual_mat"/>
+            <geom name="r412d23_link_c57f07225b_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L3_Link_1vjxsv" group="3"/>
+            <body name="r412d23_link_0eec1a8eb6" pos="2.4267e-05 0 -0.1621">
+              <inertial pos="-3.38229e-06 0.000778424 -0.0846001" quat="0.617602 -0.000189504 0.00102045 0.78649" mass="0.935504" diaginertia="0.000525138 0.00050724 0.000333983"/>
+              <joint name="arm_left_J4" range="-2.15 2.15" actuatorfrcrange="-36 36" axis="0 -1 0"/>
+              <geom name="r412d23_link_0eec1a8eb6_visual" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L4_Link_1vjxsv" material="r412d23_link_0eec1a8eb6_visual_mat"/>
+              <geom name="r412d23_link_0eec1a8eb6_collision" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L4_Link_1vjxsv" group="3"/>
+              <body name="r412d23_link_e7aafdfff4" pos="0 0 -0.124">
+                <inertial pos="-7.89671e-05 0.00127706 -0.0361223" quat="0.717372 0.00420524 -0.0011587 0.696677" mass="0.298012" diaginertia="0.000385047 0.000356305 0.000101726"/>
+                <joint name="arm_left_J5" range="-2.79 2.79" actuatorfrcrange="-36 36"/>
+                <geom name="r412d23_link_e7aafdfff4_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L5_Link_1vjxsv" material="r412d23_link_e7aafdfff4_visual_mat"/>
+                <geom name="r412d23_link_e7aafdfff4_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L5_Link_1vjxsv" group="3"/>
+                <body name="r412d23_link_23d347f4be" pos="0 0 -0.0881">
+                  <inertial pos="0.00423271 -0.00438647 -0.0324824" quat="0.71855 -0.0344811 -0.0365341 0.693659" mass="0.344326" diaginertia="0.00023393 0.000195304 0.000100503"/>
+                  <joint name="arm_left_J6" range="-1.69 1.69" actuatorfrcrange="-18 18" axis="0 -1 0"/>
+                  <geom name="r412d23_link_23d347f4be_visual" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L6_Link_1vjxsv" material="r412d23_link_23d347f4be_visual_mat"/>
+                  <geom name="r412d23_link_23d347f4be_collision" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L6_Link_1vjxsv" group="3"/>
+                  <body name="r412d23_link_c610da48be" pos="-2.6563e-05 0 -0.0655">
+                    <inertial pos="-0.00330527 2.71842e-07 -0.0202596" quat="0.999959 1.56116e-05 0.000461436 0.00904369" mass="0.143371" diaginertia="6.99235e-05 5.4965e-05 4.40382e-05"/>
+                    <joint name="arm_left_J7" range="-1.69 1.69" actuatorfrcrange="-18 18" axis="-1 0 0"/>
+                    <geom name="r412d23_link_c610da48be_visual" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="L7_Link_1vjxsv" material="r412d23_link_c610da48be_visual_mat"/>
+                    <geom name="r412d23_link_c610da48be_collision" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="L7_Link_1vjxsv" group="3"/>
+                    <geom name="r412d23_link_0e0e04275c_collision" pos="2.5732e-05 0 -0.06" quat="1 0 0 0" type="mesh" rgba="0.0220703 0.0220703 0.0220703 1" mesh="L8_Link_1vjxsv" group="3"/>
+                  <body name="r136d7b_link_2848c4d4a8" pos="0.000927314 0 -0.0523" quat="0.014129761 -0.70696571 0.70696548 0.014129757">
+                    <inertial pos="-0.00157789 -0.000348767 0.0538452" quat="0.999277 -0.0364386 0.00654483 0.00864025" mass="0.0672935" diaginertia="5.2263e-05 3.34034e-05 2.27853e-05"/>
+                    <geom name="r136d7b_link_2848c4d4a8_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0156863 0.0156863 1" density="0" mesh="610309267839dc3370c71d1df73655d1_m1"/>
+                    <geom name="r136d7b_link_2848c4d4a8_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.231373 0.231373 0.231373 1" density="0" mesh="610309267839dc3370c71d1df73655d1_m2"/>
+                    <geom name="r136d7b_link_2848c4d4a8_visual_3" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0313726 0.0588235 0.156863 1" density="0" mesh="610309267839dc3370c71d1df73655d1_m3"/>
+                    <geom name="r136d7b_link_2848c4d4a8_visual_4" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.819608 0.819608 0.819608 1" density="0" mesh="610309267839dc3370c71d1df73655d1_m4"/>
+                    <geom name="r136d7b_link_2848c4d4a8_visual_5" pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0196078 0.0196078 0.0196078 1" density="0" mesh="610309267839dc3370c71d1df73655d1_m5"/>
+                    <geom name="r136d7b_link_2848c4d4a8_visual_6" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.670588 0.670588 0.670588 1" density="0" mesh="610309267839dc3370c71d1df73655d1_m6"/>
+                    <geom name="r136d7b_link_2848c4d4a8_visual_7" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="610309267839dc3370c71d1df73655d1_m7"/>
+                    <geom name="r136d7b_link_2848c4d4a8_collision" quat="1 0 0 0" type="mesh" rgba="0.4 0.4 0.4 1" mesh="hand_base_link" group="3"/>
+                    <body name="r136d7b_link_31fc6c92a4" pos="0.011508 -0.022975 0.032794">
+                    <inertial pos="0.00162801 -0.0027668 -0.00184234" quat="0.955568 0.0705202 0.057736 -0.280326" mass="0.00138588" diaginertia="5.55452e-08 4.61537e-08 2.80475e-08"/>
+                    <joint name="lh_thumb_cmc_yaw" range="-0.1 1.4" actuatorfrcrange="-100 100" damping="0.1"/>
+                    <geom name="r136d7b_link_31fc6c92a4_visual" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0117647 0.0117647 0.0117647 1" density="0" mesh="41d3bf5f7407ad7e64994bf137602aac"/>
+                    <geom name="r136d7b_link_31fc6c92a4_collision" type="mesh" rgba="0.0117647 0.0117647 0.0117647 1" mesh="thumb_metacarpals_base2" group="3"/>
+                    <body name="r136d7b_link_b0fdbe757f" pos="0.0061649 -0.010678 -0.004891" quat="0.4192 0.472029 -0.272524 0.726079">
+                    <inertial pos="4.24816e-05 1.74184e-05 0.0228342" quat="0.687381 0.164586 0.164979 0.687896" mass="0.0123382" diaginertia="1.76758e-06 1.16101e-06 8.78263e-07"/>
+                    <joint name="lh_thumb_cmc_pitch" range="-0.1 0.68" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_b0fdbe757f_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0313726 0.0588235 0.156863 1" density="0" mesh="49de60978f4ac285e7393199e3a50383_m1"/>
+                    <geom name="r136d7b_link_b0fdbe757f_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0156863 0.0156863 1" density="0" mesh="49de60978f4ac285e7393199e3a50383_m2"/>
+                    <geom name="r136d7b_link_b0fdbe757f_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0156863 0.0156863 1" mesh="thumb_metacarpals" group="3"/>
+                    <body name="r136d7b_link_2a0b523d7a" pos="0.0037776 0 0.045368">
+                    <inertial pos="-0.00413726 -5.90705e-08 0.0230114" quat="0.999396 -5.3544e-07 0.0347488 -7.14454e-05" mass="0.00763333" diaginertia="1.31076e-06 1.22489e-06 2.72262e-07"/>
+                    <joint name="lh_thumb_ip" range="-0.1 1.18" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_2a0b523d7a_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="13c0725e41e06a8ae58ed8fba800f81a_m1"/>
+                    <geom name="r136d7b_link_2a0b523d7a_visual_2" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="13c0725e41e06a8ae58ed8fba800f81a_m2"/>
+                    <geom name="r136d7b_link_2a0b523d7a_collision" type="mesh" rgba="0.4 0.4 0.4 1" mesh="thumb_distal" group="3"/>
+                    </body>
+                    </body>
+                    </body>
+                    <body name="r136d7b_link_ce25aa231d" pos="0.0024758 -0.02419 0.098779" quat="0.999657 0.026177 0 0">
+                    <inertial pos="-0.00208657 2.53839e-06 0.0172735" quat="0.993743 -0.000676576 0.111224 -0.0101332" mass="0.00253175" diaginertia="2.75761e-07 2.72913e-07 7.58306e-08"/>
+                    <joint name="lh_index_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_ce25aa231d_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="58d0b327e46c4c83a6664c1981192ffc_m1"/>
+                    <geom name="r136d7b_link_ce25aa231d_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="58d0b327e46c4c83a6664c1981192ffc_m2"/>
+                    <geom name="r136d7b_link_ce25aa231d_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="index_proximal" group="3"/>
+                    <body name="r136d7b_link_c58a174e90" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.00658987 5.13856e-06 0.0194394" quat="0.977123 0.000534678 -0.212635 -0.00404542" mass="0.00376951" diaginertia="3.74591e-07 3.65328e-07 7.20447e-08"/>
+                    <joint name="lh_index_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_c58a174e90_visual_1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="6fb573a1e1966d763e5637881df9afe5_m1"/>
+                    <geom name="r136d7b_link_c58a174e90_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="6fb573a1e1966d763e5637881df9afe5_m2"/>
+                    <geom name="r136d7b_link_c58a174e90_collision" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="index_distal" group="3"/>
+                    </body>
+                    </body>
+                    <body name="r136d7b_link_5edf37010f" pos="0.00052576 -0.00634 0.1027">
+                    <inertial pos="-0.00208661 2.56918e-06 0.0172735" quat="0.993743 -0.000681618 0.111224 -0.0101751" mass="0.00253177" diaginertia="2.75761e-07 2.72913e-07 7.58311e-08"/>
+                    <joint name="lh_middle_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_5edf37010f_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="bcf7187462a3269102bdab3f9d41fd33_m1"/>
+                    <geom name="r136d7b_link_5edf37010f_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="bcf7187462a3269102bdab3f9d41fd33_m2"/>
+                    <geom name="r136d7b_link_5edf37010f_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="middle_proximal" group="3"/>
+                    <body name="r136d7b_link_bbef50a1fb" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.00658987 5.10863e-06 0.0194393" quat="0.977123 0.000532256 -0.212635 -0.00402633" mass="0.00376953" diaginertia="3.74592e-07 3.65329e-07 7.20453e-08"/>
+                    <joint name="lh_middle_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_bbef50a1fb_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="f280b1fbc8b34c21221204a24db9f391_m1"/>
+                    <geom name="r136d7b_link_bbef50a1fb_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="f280b1fbc8b34c21221204a24db9f391_m2"/>
+                    <geom name="r136d7b_link_bbef50a1fb_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="middle_distal" group="3"/>
+                    </body>
+                    </body>
+                    <body name="r136d7b_link_5a6f84872e" pos="0.0010258 0.011135 0.098767" quat="0.999657 -0.026177 0 0">
+                    <inertial pos="-0.00208668 2.63e-06 0.0172735" quat="0.993742 -0.000691023 0.111223 -0.0102493" mass="0.00253182" diaginertia="2.75762e-07 2.72914e-07 7.58322e-08"/>
+                    <joint name="lh_ring_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_5a6f84872e_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="fc44e78d5e7c77cf3c738d7277de4d91_m1"/>
+                    <geom name="r136d7b_link_5a6f84872e_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="fc44e78d5e7c77cf3c738d7277de4d91_m2"/>
+                    <geom name="r136d7b_link_5a6f84872e_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="ring_proximal" group="3"/>
+                    <body name="r136d7b_link_18bb8bf370" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.00658987 5.05884e-06 0.0194394" quat="0.977123 0.000527967 -0.212636 -0.00399315" mass="0.0037695" diaginertia="3.74589e-07 3.65326e-07 7.20441e-08"/>
+                    <joint name="lh_ring_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_18bb8bf370_visual_1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="42bdbbd8f482c96fe536b1c8c18d6784_m1"/>
+                    <geom name="r136d7b_link_18bb8bf370_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="42bdbbd8f482c96fe536b1c8c18d6784_m2"/>
+                    <geom name="r136d7b_link_18bb8bf370_collision" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="ring_distal" group="3"/>
+                    </body>
+                    </body>
+                    <body name="r136d7b_link_b784b556bb" pos="0.0024758 0.028372 0.092741" quat="0.999048 -0.0436192 0 0">
+                    <inertial pos="-0.00208674 2.68062e-06 0.0172735" quat="0.993742 -0.000698627 0.111223 -0.0103096" mass="0.00253186" diaginertia="2.75762e-07 2.72915e-07 7.58331e-08"/>
+                    <joint name="lh_pinky_mcp_pitch" range="-0.1 1.7" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_b784b556bb_visual_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="e996a6fb7de44a1ef0110ab53b0cb1d8_m1"/>
+                    <geom name="r136d7b_link_b784b556bb_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="e996a6fb7de44a1ef0110ab53b0cb1d8_m2"/>
+                    <geom name="r136d7b_link_b784b556bb_collision" quat="1 0 0 0" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="pinky_proximal" group="3"/>
+                    <body name="r136d7b_link_5d106ae0c2" pos="-0.0052516 0 0.036625">
+                    <inertial pos="0.00658988 5.03088e-06 0.0194394" quat="0.977123 0.000523955 -0.212638 -0.00396572" mass="0.00376948" diaginertia="3.74588e-07 3.65325e-07 7.20434e-08"/>
+                    <joint name="lh_pinky_dip" range="-0.1 1.53" actuatorfrcrange="-100 100" damping="0.1" axis="0 1 0"/>
+                    <geom name="r136d7b_link_5d106ae0c2_visual_1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" density="0" mesh="0d300f6e0f005dc25c09d97e6e776f24_m1"/>
+                    <geom name="r136d7b_link_5d106ae0c2_visual_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0156863 0.0313726 0.0941176 1" density="0" mesh="0d300f6e0f005dc25c09d97e6e776f24_m2"/>
+                    <geom name="r136d7b_link_5d106ae0c2_collision" type="mesh" rgba="0.0156863 0.0313726 0.0941176 1" mesh="pinky_distal" group="3"/>
+                    </body>
+                    </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    
+    
+    <body name="prop1" pos="1.2 0 0">
+      <geom type="mesh" mesh="m_1" quat="0.707107 0.707107 0 0" name="prop1_geom" material="prop1_geom_mat"/>
+      <geom type="mesh" mesh="m_2" quat="0.707107 0.707107 0 0" name="prop1_geom2" material="prop1_geom2_mat"/>
+      <geom type="mesh" mesh="m_3" quat="0.707107 0.707107 0 0" name="prop1_geom3" material="prop1_geom3_mat"/>
+      <geom type="mesh" mesh="m_4" name="prop1_geom4" material="prop1_geom4_mat" pos="-0.9 0 0" euler="1.570796 1.570796 0"/>
+    </body>
+    <body name="prop2" pos="0.2 0.08 0.75" quat="1 0 0 0">
+      <freejoint name="prop2"/>
+      <geom name="box" type="box" size="0.025 0.025 0.025" material="box_mat"/>
+    </body>
+    <body name="prop2_500x0j" pos="0.2 0.14 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_500x0j"/>
+      <geom name="box_500x0j" type="box" size="0.025 0.025 0.025" material="box_500x0j_mat"/>
+    </body>
+    <body name="prop2_zunb8c" pos="0.2 0.2 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_zunb8c"/>
+      <geom name="box_zunb8c" type="box" size="0.025 0.025 0.025" material="box_zunb8c_mat"/>
+    </body>
+    <body name="prop2_zunb8c_7mendl" pos="0.2 0.32 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_zunb8c_7mendl"/>
+      <geom name="box_zunb8c_7mendl" type="box" size="0.025 0.025 0.025" material="box_zunb8c_mat"/>
+    </body>
+    <body name="prop2_zunb8c_71v07g" pos="0.2 0.26 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_zunb8c_71v07g"/>
+      <geom name="box_zunb8c_71v07g" type="box" size="0.025 0.025 0.025" material="box_zunb8c_mat"/>
+    </body>
+    <body name="prop2_jz8nbe" pos="0.1 0.2 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_jz8nbe"/>
+      <geom name="box_jz8nbe" type="box" size="0.025 0.025 0.025" material="box_mat"/>
+    </body>
+    <body name="prop2_f53hme" pos="0.1 0.26 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_f53hme"/>
+      <geom name="box_f53hme" type="box" size="0.025 0.025 0.025" material="box_mat"/>
+    </body>
+    <body name="prop2_q0dq9r" pos="0.1 0.14 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_q0dq9r"/>
+      <geom name="box_q0dq9r" type="box" size="0.025 0.025 0.025" material="box_mat"/>
+    </body>
+    <body name="prop2_500x0j_nqt79r" pos="0.1 0.32 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_500x0j_nqt79r"/>
+      <geom name="box_500x0j_nqt79r" type="box" size="0.025 0.025 0.025" material="box_500x0j_mat"/>
+    </body>
+    <body name="prop2_500x0j_nqt79r_cfkxq3" pos="0.1 0.08 0.75" quat="1 0 0 0">
+      <freejoint name="prop2_500x0j_nqt79r_cfkxq3"/>
+      <geom name="box_500x0j_nqt79r_cfkxq3" type="box" size="0.025 0.025 0.025" material="box_500x0j_nqt79r_cfkxq3_mat"/>
+    </body>
+  </worldbody>
+
+
+
+  <custom>
+    <text name="rabo.schema" data="1"/>
+    <text name="rabo.robots" data='{"base":"r6ef2dc_link_57d50b5359","arm_right":"rbd03eb_link_13df66db66","arm_left":"r412d23_link_c7c36cf32f"}'/>
+    <text name="rabo.roles" data='{"arm_left":{"type":"linker_lbot_arm","joints":["arm_left_J1","arm_left_J2","arm_left_J3","arm_left_J4","arm_left_J5","arm_left_J6","arm_left_J7","lh_thumb_cmc_yaw","lh_thumb_cmc_pitch","lh_thumb_ip","lh_index_mcp_pitch","lh_index_dip","lh_middle_mcp_pitch","lh_middle_dip","lh_ring_mcp_pitch","lh_ring_dip","lh_pinky_mcp_pitch","lh_pinky_dip"]},"arm_right":{"type":"linker_lbot_arm","joints":["arm_right_J1","arm_right_J2","arm_right_J3","arm_right_J4","arm_right_J5","arm_right_J6","arm_right_J7","rh_thumb_cmc_yaw","rh_thumb_cmc_pitch","rh_thumb_ip","rh_index_mcp_pitch","rh_index_dip","rh_middle_mcp_pitch","rh_middle_dip","rh_ring_mcp_pitch","rh_ring_dip","rh_pinky_mcp_pitch","rh_pinky_dip"]}}'/>
+    <text name="rabo.props" data='{"prop1":"prop1","red":"prop2","blue":"prop2_500x0j","yellow":"prop2_zunb8c","yellow_7mendl":"prop2_zunb8c_7mendl","yellow_71v07g":"prop2_zunb8c_71v07g","red_jz8nbe":"prop2_jz8nbe","red_f53hme":"prop2_f53hme","red_q0dq9r":"prop2_q0dq9r","blue_nqt79r":"prop2_500x0j_nqt79r","green":"prop2_500x0j_nqt79r_cfkxq3"}'/>
+    <text name="rabo.rates" data='{"joint_states":50,"poses":30,"sensors":100}'/>
+    <text name="rabo.behaviors" data='[]'/>
+    <text name="rabo.robotgroups" data='{"linker":{"robots":["base","arm_right","arm_left"],"pos":[0,0,0],"quat":[1,0,0,0]}}'/>
+  </custom>
+  <actuator>
+    <position name="arm_right_J1" joint="arm_right_J1" kp="20000" kv="1000" inheritrange="1"/>
+    <position name="arm_right_J2" joint="arm_right_J2" kp="1600" kv="80" inheritrange="1"/>
+    <position name="arm_right_J3" joint="arm_right_J3" kp="720" kv="36" inheritrange="1"/>
+    <position name="arm_right_J4" joint="arm_right_J4" kp="720" kv="36" inheritrange="1"/>
+    <position name="arm_right_J5" joint="arm_right_J5" kp="720" kv="36" inheritrange="1"/>
+    <position name="arm_right_J6" joint="arm_right_J6" kp="360" kv="18" inheritrange="1"/>
+    <position name="arm_right_J7" joint="arm_right_J7" kp="360" kv="18" inheritrange="1"/>
+    <position name="arm_left_J1" joint="arm_left_J1" kp="20000" kv="1000" inheritrange="1"/>
+    <position name="arm_left_J2" joint="arm_left_J2" kp="1600" kv="80" inheritrange="1"/>
+    <position name="arm_left_J3" joint="arm_left_J3" kp="720" kv="36" inheritrange="1"/>
+    <position name="arm_left_J4" joint="arm_left_J4" kp="720" kv="36" inheritrange="1"/>
+    <position name="arm_left_J5" joint="arm_left_J5" kp="720" kv="36" inheritrange="1"/>
+    <position name="arm_left_J6" joint="arm_left_J6" kp="360" kv="18" inheritrange="1"/>
+    <position name="arm_left_J7" joint="arm_left_J7" kp="360" kv="18" inheritrange="1"/>
+    <position name="lh_thumb_cmc_yaw" joint="lh_thumb_cmc_yaw" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_thumb_cmc_pitch" joint="lh_thumb_cmc_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_thumb_ip" joint="lh_thumb_ip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_index_mcp_pitch" joint="lh_index_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_index_dip" joint="lh_index_dip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_middle_mcp_pitch" joint="lh_middle_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_middle_dip" joint="lh_middle_dip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_ring_mcp_pitch" joint="lh_ring_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_ring_dip" joint="lh_ring_dip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_pinky_mcp_pitch" joint="lh_pinky_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="lh_pinky_dip" joint="lh_pinky_dip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_thumb_cmc_yaw" joint="rh_thumb_cmc_yaw" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_thumb_cmc_pitch" joint="rh_thumb_cmc_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_thumb_ip" joint="rh_thumb_ip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_index_mcp_pitch" joint="rh_index_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_index_dip" joint="rh_index_dip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_middle_mcp_pitch" joint="rh_middle_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_middle_dip" joint="rh_middle_dip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_ring_mcp_pitch" joint="rh_ring_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_ring_dip" joint="rh_ring_dip" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_pinky_mcp_pitch" joint="rh_pinky_mcp_pitch" kp="20" kv="1" forcerange="-1 1"/>
+    <position name="rh_pinky_dip" joint="rh_pinky_dip" kp="20" kv="1" forcerange="-1 1"/>
+  </actuator>
+  <equality>
+    <weld solref="0.01 1" solimp="0.95 0.99 0.001" name="rbd03eb_link_13df66db66_r6ef2dc_link_57d50b5359_weld" body1="rbd03eb_link_13df66db66" body2="r6ef2dc_link_57d50b5359" relpose="0 -0.004 -0.0035 0 0 0 1"/>
+    <weld solref="0.01 1" solimp="0.95 0.99 0.001" name="r412d23_link_c7c36cf32f_r6ef2dc_link_57d50b5359_weld" body1="r412d23_link_c7c36cf32f" body2="r6ef2dc_link_57d50b5359" relpose="0 -0.004 -0.0035 1 0 0 0"/>
+  </equality>
+  <contact>
+    <exclude name="rbd03eb_link_13df66db66_r6ef2dc_link_57d50b5359_weld_exclude" body1="rbd03eb_link_13df66db66" body2="r6ef2dc_link_57d50b5359"/>
+    <exclude name="r412d23_link_c7c36cf32f_r6ef2dc_link_57d50b5359_weld_exclude" body1="r412d23_link_c7c36cf32f" body2="r6ef2dc_link_57d50b5359"/>
+  </contact>
+  <default>
+    <default class="rabo_mat_stainless">
+      <material rgba="0.7 0.71 0.73 1" metallic="0.9" roughness="0.35" specular="0.8" shininess="0.6" reflectance="0" emission="0"/>
+    </default>
+    <default class="rabo_mat_wood">
+      <material rgba="0.6 0.43 0.27 1" metallic="0" roughness="0.75" specular="0.15" shininess="0.2" reflectance="0" emission="0"/>
+    </default>
+  </default>
+</mujoco>

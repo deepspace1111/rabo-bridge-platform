@@ -1,0 +1,27 @@
+官方平台接入复测记录（2026-12-07）
+===================================
+
+一、接入状态
+- 账号：无垠1111；应用 333c4d81-c6e5-49d4-b296-9cbb8ff9bf60
+- 浏览器会话：.workbuddy/profile-sim（headful，必须保持页面开启，关页约 20s 仿真自停）
+- code-server 开发页：/developer/333c4d81-.../ ?folder=/workspace/agent_system（DEV_HASH 仍为 stable-af19dedfa93e36b57eb87a9a00b8d2fda75ab5e2）
+- 终端写入通道：cmd.txt 队列 -> platform_session.py 输入 xterm -> 云端执行
+- 结果回读通道：profile-cookie 的登录态直接 GET /vscode-remote-resource（PowerShell 直连 403，浏览器上下文 200）
+- 仿真运行态：31 fps，速度 100%，namespace = gs_2ec5044722268b80524120b71495577c
+- 话题数 59：双臂各 7 轴 + 每指 3 关节 + joint_states；无相机话题
+
+二、场景与本地一致性（实测）
+- 方块 10 块，全部 z = 0.7249（0.7 台面 + 25mm 半高 => 边长 50mm，与本地一致）
+- 初始布局网格：x ∈ {0.10, 0.20}，y ∈ {0.08, 0.14, 0.20, 0.26, 0.32}，相邻间距 0.06 m
+- 颜色实际分布：红 4 / 黄 3 / 蓝 2 / 绿 1（与 4-3-2-1 金字塔所需 10 块一致）
+- 结论：几何、数量、初始排布与本地 scene_dev5 对齐；差异只在驱动/观测接口
+  （本地直读 qpos/qvel；平台仅臂 joint_states，手部无反馈，SDK 位姿为臂基坐标系）
+
+三、"现有数据"可测范围（重要）
+- 已接受 run 的 report.json 只含聚合结果：actions 计数、actual_pass、wall_s、quality 十槽
+  （例：RGRRBRBYYY，10/10，79.48s，十槽中 L1_1/L1_2/L1_3 绿）
+- 不含关节指令序列，故平台上无法"回放轨迹"，只能按布局重规划后执行再测落点
+- 平台侧可测的三件事：
+  1) 场景一致性（已完成，见二）
+  2) 目标点可达性：把某布局的十槽落点送 move_to，看是否被判"超出可达空间"
+  3) 重抓放实测：拾取-搬运-下落在平台执行，读 /pose 真值仅作验收，统计落点误差

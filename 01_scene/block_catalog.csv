@@ -1,0 +1,11 @@
+﻿index,topic_prefix,body_name,color,material,pos_world_x,pos_world_y,pos_world_z_center,edge_m,geom,half_extent_m,mass_kg,pose_topic,rest_z_center,table_top_z
+1,green,prop2_500x0j_nqt79r_cfkxq3,green,box_500x0j_nqt79r_cfkxq3_mat,0.1,0.08,0.7249,0.05,box,0.025,0.125,/<namespace>/green/prop2_500x0j_nqt79r_cfkxq3/pose,0.7249,0.6999
+2,red_q0dq9r,prop2_q0dq9r,red,box_mat,0.1,0.14,0.7249,0.05,box,0.025,0.125,/<namespace>/red_q0dq9r/prop2_q0dq9r/pose,0.7249,0.6999
+3,red_jz8nbe,prop2_jz8nbe,red,box_mat,0.1,0.2,0.7249,0.05,box,0.025,0.125,/<namespace>/red_jz8nbe/prop2_jz8nbe/pose,0.7249,0.6999
+4,red_f53hme,prop2_f53hme,red,box_mat,0.1,0.26,0.7249,0.05,box,0.025,0.125,/<namespace>/red_f53hme/prop2_f53hme/pose,0.7249,0.6999
+5,blue_nqt79r,prop2_500x0j_nqt79r,blue,box_500x0j_mat,0.1,0.32,0.7249,0.05,box,0.025,0.125,/<namespace>/blue_nqt79r/prop2_500x0j_nqt79r/pose,0.7249,0.6999
+6,red,prop2,red,box_mat,0.2,0.08,0.7249,0.05,box,0.025,0.125,/<namespace>/red/prop2/pose,0.7249,0.6999
+7,blue,prop2_500x0j,blue,box_500x0j_mat,0.2,0.14,0.7249,0.05,box,0.025,0.125,/<namespace>/blue/prop2_500x0j/pose,0.7249,0.6999
+8,yellow,prop2_zunb8c,yellow,box_zunb8c_mat,0.2,0.2,0.7249,0.05,box,0.025,0.125,/<namespace>/yellow/prop2_zunb8c/pose,0.7249,0.6999
+9,yellow_71v07g,prop2_zunb8c_71v07g,yellow,box_zunb8c_mat,0.2,0.26,0.7249,0.05,box,0.025,0.125,/<namespace>/yellow_71v07g/prop2_zunb8c_71v07g/pose,0.7249,0.6999
+10,yellow_7mendl,prop2_zunb8c_7mendl,yellow,box_zunb8c_mat,0.2,0.32,0.7249,0.05,box,0.025,0.125,/<namespace>/yellow_7mendl/prop2_zunb8c_7mendl/pose,0.7249,0.6999

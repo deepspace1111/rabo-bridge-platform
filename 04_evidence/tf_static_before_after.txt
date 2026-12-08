@@ -1,0 +1,10 @@
+world -> rbd03eb_link_13df66db66  (right arm root, read from /<ns>/tf_static)
+
+BEFORE (linker group X = 0.00 m):
+  translation: x=-0.13  y=-0.004  z=1.255
+
+AFTER  (linker group X = +0.10 m, saved through the app editor):
+  translation: x=-0.03  y=-0.004  z=1.255
+
+Verified twice: right after save, and again after a full session restart
+(the value survives the restart, i.e. it is persisted in the scene package).

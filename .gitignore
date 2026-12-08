@@ -1,0 +1,31 @@
+# 凭据与运行态
+.workbuddy/
+profile-sim/
+profile-cookie/
+browser-profile/
+*.token
+token_live.txt
+token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 构建辅助（不入库）
+build_assets.py
+patch_bridge.py
+patch_bridge2.py
+_test_js.json
+_test_*.json
+*.log
+local_copy.log
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
