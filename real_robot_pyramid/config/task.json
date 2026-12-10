@@ -1,0 +1,25 @@
+{
+  "cube_m": 0.08,
+  "layers": [4, 3, 2, 1],
+  "spacing_m": 0.08,
+  "layer_offset_m": 0.04,
+  "approach_down_dz_m": -0.060,
+  "lift_dz_m": 0.050,
+  "travel_speed_m_s": 0.100,
+  "approach_speed_m_s": 0.020,
+  "settle_s": 0.40,
+  "release_settle_s": 0.30,
+  "arm": "right",
+  "order": [
+    { "pick": "above_cube_01", "place": "above_L1_1" },
+    { "pick": "above_cube_02", "place": "above_L1_2" },
+    { "pick": "above_cube_03", "place": "above_L1_3" },
+    { "pick": "above_cube_04", "place": "above_L1_4" },
+    { "pick": "above_cube_05", "place": "above_L2_1" },
+    { "pick": "above_cube_06", "place": "above_L2_2" },
+    { "pick": "above_cube_07", "place": "above_L2_3" },
+    { "pick": "above_cube_08", "place": "above_L3_1" },
+    { "pick": "above_cube_09", "place": "above_L3_2" },
+    { "pick": "above_cube_10", "place": "above_L4_1" }
+  ]
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金字塔采集台</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e9ef; --dim:#8d95a6;
+          --go:#2ea44f; --warn:#d29922; --stop:#da3633; --blue:#316dca; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex;
+           align-items:center; gap:14px; flex-wrap:wrap; }
+  h1 { font-size:17px; margin:0; font-weight:600; letter-spacing:.5px; }
+  .status { color:var(--dim); font-size:13px; font-variant-numeric:tabular-nums; }
+  main { display:grid; grid-template-columns: 1fr 380px; gap:18px; padding:18px 20px 40px; }
+  @media (max-width: 1050px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h2 { font-size:13px; margin:0 0 12px; color:var(--dim); font-weight:600;
+             letter-spacing:1.2px; text-transform:uppercase; }
+  .acts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button { font:inherit; font-weight:600; border-radius:10px; border:1px solid transparent;
+           padding:14px 10px; cursor:pointer; color:#fff; background:#2b313d; transition:.12s; }
+  button:hover { filter:brightness(1.15); }
+  button:active { transform:translateY(1px); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .big { grid-column: span 2; padding:22px 10px; font-size:17px; }
+  .go { background:var(--go); }
+  .rel { background:var(--warn); color:#231a00; }
+  .stop { background:var(--stop); }
+  .blue { background:var(--blue); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .colors { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 12px; }
+  .chip { padding:9px 14px; border-radius:999px; border:1px solid var(--line);
+          background:#20242c; cursor:pointer; font-size:14px; }
+  .chip[aria-pressed="true"] { outline:2px solid var(--text); }
+  img { width:100%; border-radius:10px; border:1px solid var(--line); background:#000; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:600; font-size:12px; }
+  td.num { font-variant-numeric:tabular-nums; color:#c8cfdd; }
+  .del { color:var(--stop); cursor:pointer; text-decoration:none; font-size:12px; }
+  .tabs { display:flex; gap:8px; margin-bottom:10px; }
+  .tabs button { flex:1; padding:9px; background:#20242c; color:var(--dim); font-size:13px; }
+  .tabs button[aria-pressed="true"] { background:#2f3644; color:var(--text); }
+  .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+           background:#20242c; border:1px solid var(--line); padding:11px 18px; border-radius:10px;
+           opacity:0; transition:.25s; pointer-events:none; font-size:14px; max-width:80vw; }
+  .toast.on { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>金字塔采集台</h1>
+  <span class="status" id="pose">位姿 —</span>
+  <span class="status" id="count">—</span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>实时画面</h2>
+    <img id="view" alt="相机画面">
+    <div class="row" style="margin-top:12px">
+      <button class="blue" onclick="post('/api/snap')">抓拍</button>
+      <button class="blue" onclick="post('/api/state')">读位姿</button>
+      <button onclick="post('/api/close')">只合手（不记）</button>
+      <button onclick="post('/api/open')">只开手（不记）</button>
+    </div>
+  </section>
+
+  <section style="display:flex; flex-direction:column; gap:18px">
+    <div class="card">
+      <h2>一键动作</h2>
+      <div class="acts">
+        <button class="big go" onclick="post('/api/grab')">合手并记录抓取点</button>
+        <div class="row" style="grid-column:span 2; gap:6px">
+          <span class="status">放置颜色</span>
+        </div>
+        <div class="colors" style="grid-column:span 2; margin:0">
+          <button class="chip" data-color="红" aria-pressed="true" onclick="pick(this)">红</button>
+          <button class="chip" data-color="黄" aria-pressed="false" onclick="pick(this)">黄</button>
+          <button class="chip" data-color="蓝" aria-pressed="false" onclick="pick(this)">蓝</button>
+          <button class="chip" data-color="绿" aria-pressed="false" onclick="pick(this)">绿</button>
+        </div>
+        <button class="big rel" onclick="place()">松手并记录放置点</button>
+        <button class="stop big" onclick="post('/api/abort')">只松手撤离（不记录）</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>采集数据</h2>
+      <div class="tabs">
+        <button id="tab-g" aria-pressed="true" onclick="tab('g')">抓取点</button>
+        <button id="tab-p" aria-pressed="false" onclick="tab('p')">放置点</button>
+        <a class="del" href="/api/export" style="align-self:center">导出 JSON</a>
+      </div>
+      <div id="table"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let DATA = { grabs: [], places: [] }, CURRENT = 'g', COLOR = '红';
+
+function toast(text, ms = 2200) {
+  const el = document.getElementById('toast');
+  el.textContent = text; el.classList.add('on');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), ms);
+}
+
+function pick(el) {
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  el.setAttribute('aria-pressed', 'true');
+  COLOR = el.dataset.color;
+}
+
+function tab(which) {
+  CURRENT = which;
+  document.getElementById('tab-g').setAttribute('aria-pressed', which === 'g');
+  document.getElementById('tab-p').setAttribute('aria-pressed', which === 'p');
+  render();
+}
+
+async function refresh() {
+  const res = await fetch('/api/data'); DATA = await res.json();
+  document.getElementById('count').textContent =
+    `抓取 ${DATA.grabs.length} · 放置 ${DATA.places.length}`;
+  render();
+}
+
+function fmt(v) { return v.map(x => (x >= 0 ? '+' : '') + x.toFixed(3)).join(', '); }
+
+function render() {
+  const box = document.getElementById('table');
+  if (CURRENT === 'g') {
+    if (!DATA.grabs.length) { box.innerHTML = '<p class="status">还没有抓取点</p>'; return; }
+    box.innerHTML = `<table><thead><tr><th>编号</th><th>位姿 (x, y, z)</th><th>时间</th><th></th></tr></thead><tbody>` +
+      DATA.grabs.map(p => `<tr><td>${p.id}</td><td class="num">${fmt(p.position)}</td>
+        <td class="status">${p.at || ''}</td>
+        <td><a class="del" onclick="del('grab','${p.id}')">删除</a></td></tr>`).join('') + `</tbody></table>`;
+  } else {
+    if (!DATA.places.length) { box.innerHTML = '<p class="status">还没有放置点</p>'; return; }
+    box.innerHTML = `<table><thead><tr><th>编号</th><th>颜色</th><th>位姿 (x, y, z)</th><th></th></tr></thead><tbody>` +
+      DATA.places.map(p => `<tr><td>${p.id}</td><td>${p.color || '未标'}</td>
+        <td class="num">${fmt(p.position)}</td>
+        <td><a class="del" onclick="del('place','${p.id}')">删除</a></td></tr>`).join('') + `</tbody></table>`;
+  }
+}
+
+async function del(kind, id) {
+  await post('/api/delete', { kind, id });
+}
+
+async function post(url, body) {
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                 body: JSON.stringify(body || {}) });
+  const data = await res.json();
+  if (data.position) {
+    document.getElementById('pose').textContent = '位姿 ' + fmt(data.position);
+  }
+  if (!data.ok) toast('失败：' + (data.error || '未知'));
+  else if (data.point) toast(`已记录 ${data.point.id}`);
+  bump();
+  await refresh();
+  return data;
+}
+
+function place() { post('/api/place', { color: COLOR }); }
+
+function bump() {
+  const img = document.getElementById('view');
+  img.src = '/img/live.png?t=' + Date.now();
+}
+
+setInterval(() => { fetch('/api/state').then(r => r.json()).then(d => {
+  if (d.position) document.getElementById('pose').textContent = '位姿 ' + fmt(d.position);
+}); }, 4000);
+
+refresh();
+bump();
+</script>
+</body>
+</html>
