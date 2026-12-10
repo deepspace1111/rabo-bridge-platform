@@ -1,0 +1,371 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "grasp": {
+        "stage": "hold",
+        "peak_rise_mm": 43.03115928861634,
+        "min_hold_rise_mm": 43.493226852598156,
+        "hold_drift_mm": 2.1918650448676584,
+        "hold_arm_variation_rad": 0.0026857514598983556,
+        "brick_xyz": [
+          0.19962302790003977,
+          0.07752815190295644,
+          0.7686085973304879
+        ],
+        "passed": true
+      },
+      "forward-70": {
+        "phase": "forward_carry",
+        "stop_reason": "completed",
+        "brick_forward_mm": 70.761,
+        "palm_forward_mm": 70.39300000000001,
+        "min_brick_rise_mm": 42.38590536463671,
+        "max_brick_relative_drift_mm": 0.9049634135955786,
+        "maximum_wrist_angle_change_deg": 0.2976118168303667,
+        "final_brick_world_m": [
+          0.269758,
+          0.077798,
+          0.76858
+        ],
+        "final_palm_world_m": [
+          0.239934,
+          0.075871,
+          0.876013
+        ],
+        "max_brick_rotation_deg": 0.5820869270529929,
+        "max_effort_nm": {
+          "arm_left_J1": 25.191709256992908,
+          "arm_left_J2": 3.660989100045402,
+          "arm_left_J3": 2.9689336064758436,
+          "arm_left_J4": 3.057563529978893,
+          "arm_left_J5": 1.1334269016779217,
+          "arm_left_J6": 0.8006589939990931,
+          "arm_left_J7": 0.30422548878325983,
+          "lh_index_dip": 0.01834727738984654,
+          "lh_index_mcp_pitch": 0.03974453473592199,
+          "lh_middle_dip": 0.06046265094584946,
+          "lh_middle_mcp_pitch": 0.12371850029004783,
+          "lh_pinky_dip": 0.0015782228099112672,
+          "lh_pinky_mcp_pitch": 0.005539377434898185,
+          "lh_ring_dip": 0.09214336981740523,
+          "lh_ring_mcp_pitch": 0.18604211029923512,
+          "lh_thumb_cmc_pitch": 0.5923124254236818,
+          "lh_thumb_cmc_yaw": 0.22114619204133135,
+          "lh_thumb_ip": 0.27341394446575507
+        },
+        "passed": true
+      },
+      "forward-50": {
+        "phase": "forward_carry",
+        "stop_reason": "brick_rotation_limit",
+        "brick_forward_mm": 40.74428925874024,
+        "palm_forward_mm": 42.20302663513461,
+        "min_brick_rise_mm": 43.68397775091404,
+        "max_brick_relative_drift_mm": 4.704222802895119,
+        "maximum_wrist_angle_change_deg": 0.3413936962827477,
+        "final_brick_world_m": [
+          0.31050028925874024,
+          0.08166232753682727,
+          0.7709539081431526
+        ],
+        "final_palm_world_m": [
+          0.2821370266351346,
+          0.07591073736913145,
+          0.8760766809402047
+        ],
+        "max_brick_rotation_deg": 18.02299037143023,
+        "max_effort_nm": {
+          "arm_left_J1": 30.004494597624216,
+          "arm_left_J2": 4.214822484448604,
+          "arm_left_J3": 2.6869780870569,
+          "arm_left_J4": 4.534075734510282,
+          "arm_left_J5": 4.512732808212036,
+          "arm_left_J6": 1.698656555361083,
+          "arm_left_J7": 1.5257879050087695,
+          "lh_index_dip": 0.03503879682761557,
+          "lh_index_mcp_pitch": 0.08203772663457976,
+          "lh_middle_dip": 0.06225935245404912,
+          "lh_middle_mcp_pitch": 0.12664340920999173,
+          "lh_pinky_dip": 0.008342787797895213,
+          "lh_pinky_mcp_pitch": 0.025617283147385095,
+          "lh_ring_dip": 0.09780002950191324,
+          "lh_ring_mcp_pitch": 0.2028171349954313,
+          "lh_thumb_cmc_pitch": 0.7064749587857548,
+          "lh_thumb_cmc_yaw": 0.34214482756688014,
+          "lh_thumb_ip": 0.33356476631984044
+        },
+        "passed": false
+      },
+      "stop": "Grasp did not pass the stability check after forward transport",
+      "video": {
+        "path": "round-01.mp4",
+        "frames": 421
+      },
+      "post_forward_observation": {
+        "stable_hold": false,
+        "brick_xyz_m": [
+          0.3092442111649557,
+          0.0888261678570015,
+          0.7726067950247076
+        ],
+        "drift_mm": 3.075000104045356
+      }
+    },
+    {
+      "trial": 2,
+      "grasp": {
+        "stage": "hold",
+        "peak_rise_mm": 42.95021716545977,
+        "min_hold_rise_mm": 43.49014137282769,
+        "hold_drift_mm": 1.700040004841729,
+        "hold_arm_variation_rad": 0.0026572719564219582,
+        "brick_xyz": [
+          0.199628736840207,
+          0.07751802308157482,
+          0.7685982896222368
+        ],
+        "passed": true
+      },
+      "forward-70": {
+        "phase": "forward_carry",
+        "stop_reason": "completed",
+        "brick_forward_mm": 70.76000000000002,
+        "palm_forward_mm": 70.394,
+        "min_brick_rise_mm": 42.383753864191135,
+        "max_brick_relative_drift_mm": 0.6296474807359735,
+        "maximum_wrist_angle_change_deg": 0.29632866188547424,
+        "final_brick_world_m": [
+          0.269759,
+          0.077798,
+          0.768581
+        ],
+        "final_palm_world_m": [
+          0.239935,
+          0.075871,
+          0.876015
+        ],
+        "max_brick_rotation_deg": 0.613765766985497,
+        "max_effort_nm": {
+          "arm_left_J1": 11.520060287470187,
+          "arm_left_J2": 3.703832018973721,
+          "arm_left_J3": 2.993090543431663,
+          "arm_left_J4": 3.1656464379657336,
+          "arm_left_J5": 1.1607311922182362,
+          "arm_left_J6": 0.7567702893101682,
+          "arm_left_J7": 0.3043586880958742,
+          "lh_index_dip": 0.018364225911389198,
+          "lh_index_mcp_pitch": 0.040458922824500476,
+          "lh_middle_dip": 0.06053825442793226,
+          "lh_middle_mcp_pitch": 0.12382020069328448,
+          "lh_pinky_dip": 0.0014933128632037551,
+          "lh_pinky_mcp_pitch": 0.0050950657654667,
+          "lh_ring_dip": 0.09216178782913076,
+          "lh_ring_mcp_pitch": 0.18629162820251466,
+          "lh_thumb_cmc_pitch": 0.5922224585973321,
+          "lh_thumb_cmc_yaw": 0.22051981469215676,
+          "lh_thumb_ip": 0.27347934482461156
+        },
+        "passed": true
+      },
+      "forward-50": {
+        "phase": "forward_carry",
+        "stop_reason": "brick_rotation_limit",
+        "brick_forward_mm": 39.31846445870646,
+        "palm_forward_mm": 40.33645799439578,
+        "min_brick_rise_mm": 43.68424339824528,
+        "max_brick_relative_drift_mm": 4.533635743901416,
+        "maximum_wrist_angle_change_deg": 0.3316446398252389,
+        "final_brick_world_m": [
+          0.30907446445870645,
+          0.08159612111908875,
+          0.7709907183792813
+        ],
+        "final_palm_world_m": [
+          0.2802714579943958,
+          0.0759428206831707,
+          0.8760621421391763
+        ],
+        "max_brick_rotation_deg": 18.94956405287922,
+        "max_effort_nm": {
+          "arm_left_J1": 38.72764616625136,
+          "arm_left_J2": 4.309711120512532,
+          "arm_left_J3": 2.774762029666931,
+          "arm_left_J4": 4.253629265145264,
+          "arm_left_J5": 4.381408006237166,
+          "arm_left_J6": 2.295078685242032,
+          "arm_left_J7": 2.006468046389159,
+          "lh_index_dip": 0.03349932066747563,
+          "lh_index_mcp_pitch": 0.09264634091589485,
+          "lh_middle_dip": 0.06267305622001196,
+          "lh_middle_mcp_pitch": 0.12603955186535742,
+          "lh_pinky_dip": 0.009588158001191616,
+          "lh_pinky_mcp_pitch": 0.023132999871146254,
+          "lh_ring_dip": 0.09804931815806128,
+          "lh_ring_mcp_pitch": 0.19526114390220428,
+          "lh_thumb_cmc_pitch": 0.7512353856060163,
+          "lh_thumb_cmc_yaw": 0.35719486566325287,
+          "lh_thumb_ip": 0.3488478699913653
+        },
+        "passed": false
+      },
+      "stop": "Grasp did not pass the stability check after forward transport",
+      "video": {
+        "path": "round-02.mp4",
+        "frames": 426
+      },
+      "post_forward_observation": {
+        "stable_hold": false,
+        "brick_xyz_m": [
+          0.30740796629057393,
+          0.0888209722472368,
+          0.7726110420551923
+        ],
+        "drift_mm": 2.869620666576699
+      }
+    },
+    {
+      "trial": 3,
+      "grasp": {
+        "stage": "hold",
+        "peak_rise_mm": 41.54875330797714,
+        "min_hold_rise_mm": 42.197863133403125,
+        "hold_drift_mm": 1.9716919390703973,
+        "hold_arm_variation_rad": 0.002441732469202096,
+        "brick_xyz": [
+          0.19964719148562612,
+          0.07754454044162817,
+          0.7672771991923771
+        ],
+        "passed": true
+      },
+      "forward-70": {
+        "phase": "forward_carry",
+        "stop_reason": "completed",
+        "brick_forward_mm": 70.73299999999999,
+        "palm_forward_mm": 70.38599999999998,
+        "min_brick_rise_mm": 41.059959124391085,
+        "max_brick_relative_drift_mm": 0.7270746504898928,
+        "maximum_wrist_angle_change_deg": 0.28566983606289065,
+        "final_brick_world_m": [
+          0.269752,
+          0.077867,
+          0.767207
+        ],
+        "final_palm_world_m": [
+          0.239941,
+          0.075926,
+          0.874639
+        ],
+        "max_brick_rotation_deg": 0.5460666842693966,
+        "max_effort_nm": {
+          "arm_left_J1": 28.834259834778095,
+          "arm_left_J2": 3.670022135135695,
+          "arm_left_J3": 2.940821847475263,
+          "arm_left_J4": 3.046635359598781,
+          "arm_left_J5": 1.1534378227613615,
+          "arm_left_J6": 0.7659784261576874,
+          "arm_left_J7": 0.28288197457874276,
+          "lh_index_dip": 0.018252884000471425,
+          "lh_index_mcp_pitch": 0.03951062218452073,
+          "lh_middle_dip": 0.06049237409317776,
+          "lh_middle_mcp_pitch": 0.1241602429744848,
+          "lh_pinky_dip": 0.0014637951748071032,
+          "lh_pinky_mcp_pitch": 0.0047065821890672765,
+          "lh_ring_dip": 0.0921180730364739,
+          "lh_ring_mcp_pitch": 0.1862411408473843,
+          "lh_thumb_cmc_pitch": 0.5930203283859199,
+          "lh_thumb_cmc_yaw": 0.22058322029402788,
+          "lh_thumb_ip": 0.27351878096744464
+        },
+        "passed": true
+      },
+      "forward-50": {
+        "phase": "forward_carry",
+        "stop_reason": "brick_rotation_limit",
+        "brick_forward_mm": 37.64738200912754,
+        "palm_forward_mm": 39.85422744505282,
+        "min_brick_rise_mm": 42.30655863564981,
+        "max_brick_relative_drift_mm": 4.304681656625633,
+        "maximum_wrist_angle_change_deg": 0.34612019520247067,
+        "final_brick_world_m": [
+          0.30739838200912756,
+          0.0811539313367159,
+          0.76917137084239
+        ],
+        "final_palm_world_m": [
+          0.2797952274450528,
+          0.07602173527471053,
+          0.8747526737651056
+        ],
+        "max_brick_rotation_deg": 14.970767864444563,
+        "max_effort_nm": {
+          "arm_left_J1": 12.212631392554613,
+          "arm_left_J2": 4.326161245945201,
+          "arm_left_J3": 2.8884482024043336,
+          "arm_left_J4": 3.9032126765031876,
+          "arm_left_J5": 4.616370381597903,
+          "arm_left_J6": 1.542680744398126,
+          "arm_left_J7": 1.5415139942543021,
+          "lh_index_dip": 0.038915332224624066,
+          "lh_index_mcp_pitch": 0.08978288873071882,
+          "lh_middle_dip": 0.06283835025939055,
+          "lh_middle_mcp_pitch": 0.1289914450632601,
+          "lh_pinky_dip": 0.009068224931041868,
+          "lh_pinky_mcp_pitch": 0.03700814661849172,
+          "lh_ring_dip": 0.09776346703991656,
+          "lh_ring_mcp_pitch": 0.1957829938118021,
+          "lh_thumb_cmc_pitch": 0.7684821713000725,
+          "lh_thumb_cmc_yaw": 0.3676881997770245,
+          "lh_thumb_ip": 0.3644524280729904
+        },
+        "passed": false
+      },
+      "place": {
+        "stage": "result",
+        "placed": false,
+        "retreat_ok": false,
+        "stop_reason": "brick_slip_during_lowering",
+        "final_brick_m": [
+          0.307110432765427,
+          0.09805047708787859,
+          0.7593631442522566
+        ],
+        "settle_drift_mm": 12.475527956050007,
+        "xy_shift_mm": 6.689327790457572,
+        "supported_at_m": null
+      },
+      "release_commanded": false,
+      "table_supported": true,
+      "controlled_placement": false,
+      "final_xyz_m": [
+        0.27795323234122715,
+        0.10817297321156825,
+        0.7248921972713611
+      ],
+      "landing_xy_error_mm": 33.56903495558228,
+      "video": {
+        "path": "round-03.mp4",
+        "frames": 502
+      },
+      "post_forward_observation": {
+        "stable_hold": true,
+        "brick_xyz_m": [
+          0.30670740067922875,
+          0.09085021618391899,
+          0.7714805432957318
+        ],
+        "drift_mm": 1.9426323075995706
+      },
+      "post_test_table_observation": {
+        "table_supported": true,
+        "xyz_m": [
+          0.27795323234122715,
+          0.10817297321156825,
+          0.7248921972713611
+        ],
+        "drift_mm": 2.070767976490326e-06
+      }
+    }
+  ]
+}

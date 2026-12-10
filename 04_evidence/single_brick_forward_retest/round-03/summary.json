@@ -1,0 +1,143 @@
+{
+  "trial": 3,
+  "grasp": {
+    "stage": "hold",
+    "peak_rise_mm": 41.54875330797714,
+    "min_hold_rise_mm": 42.197863133403125,
+    "hold_drift_mm": 1.9716919390703973,
+    "hold_arm_variation_rad": 0.002441732469202096,
+    "brick_xyz": [
+      0.19964719148562612,
+      0.07754454044162817,
+      0.7672771991923771
+    ],
+    "passed": true
+  },
+  "forward-70": {
+    "phase": "forward_carry",
+    "stop_reason": "completed",
+    "brick_forward_mm": 70.73299999999999,
+    "palm_forward_mm": 70.38599999999998,
+    "min_brick_rise_mm": 41.059959124391085,
+    "max_brick_relative_drift_mm": 0.7270746504898928,
+    "maximum_wrist_angle_change_deg": 0.28566983606289065,
+    "final_brick_world_m": [
+      0.269752,
+      0.077867,
+      0.767207
+    ],
+    "final_palm_world_m": [
+      0.239941,
+      0.075926,
+      0.874639
+    ],
+    "max_brick_rotation_deg": 0.5460666842693966,
+    "max_effort_nm": {
+      "arm_left_J1": 28.834259834778095,
+      "arm_left_J2": 3.670022135135695,
+      "arm_left_J3": 2.940821847475263,
+      "arm_left_J4": 3.046635359598781,
+      "arm_left_J5": 1.1534378227613615,
+      "arm_left_J6": 0.7659784261576874,
+      "arm_left_J7": 0.28288197457874276,
+      "lh_index_dip": 0.018252884000471425,
+      "lh_index_mcp_pitch": 0.03951062218452073,
+      "lh_middle_dip": 0.06049237409317776,
+      "lh_middle_mcp_pitch": 0.1241602429744848,
+      "lh_pinky_dip": 0.0014637951748071032,
+      "lh_pinky_mcp_pitch": 0.0047065821890672765,
+      "lh_ring_dip": 0.0921180730364739,
+      "lh_ring_mcp_pitch": 0.1862411408473843,
+      "lh_thumb_cmc_pitch": 0.5930203283859199,
+      "lh_thumb_cmc_yaw": 0.22058322029402788,
+      "lh_thumb_ip": 0.27351878096744464
+    },
+    "passed": true
+  },
+  "forward-50": {
+    "phase": "forward_carry",
+    "stop_reason": "brick_rotation_limit",
+    "brick_forward_mm": 37.64738200912754,
+    "palm_forward_mm": 39.85422744505282,
+    "min_brick_rise_mm": 42.30655863564981,
+    "max_brick_relative_drift_mm": 4.304681656625633,
+    "maximum_wrist_angle_change_deg": 0.34612019520247067,
+    "final_brick_world_m": [
+      0.30739838200912756,
+      0.0811539313367159,
+      0.76917137084239
+    ],
+    "final_palm_world_m": [
+      0.2797952274450528,
+      0.07602173527471053,
+      0.8747526737651056
+    ],
+    "max_brick_rotation_deg": 14.970767864444563,
+    "max_effort_nm": {
+      "arm_left_J1": 12.212631392554613,
+      "arm_left_J2": 4.326161245945201,
+      "arm_left_J3": 2.8884482024043336,
+      "arm_left_J4": 3.9032126765031876,
+      "arm_left_J5": 4.616370381597903,
+      "arm_left_J6": 1.542680744398126,
+      "arm_left_J7": 1.5415139942543021,
+      "lh_index_dip": 0.038915332224624066,
+      "lh_index_mcp_pitch": 0.08978288873071882,
+      "lh_middle_dip": 0.06283835025939055,
+      "lh_middle_mcp_pitch": 0.1289914450632601,
+      "lh_pinky_dip": 0.009068224931041868,
+      "lh_pinky_mcp_pitch": 0.03700814661849172,
+      "lh_ring_dip": 0.09776346703991656,
+      "lh_ring_mcp_pitch": 0.1957829938118021,
+      "lh_thumb_cmc_pitch": 0.7684821713000725,
+      "lh_thumb_cmc_yaw": 0.3676881997770245,
+      "lh_thumb_ip": 0.3644524280729904
+    },
+    "passed": false
+  },
+  "place": {
+    "stage": "result",
+    "placed": false,
+    "retreat_ok": false,
+    "stop_reason": "brick_slip_during_lowering",
+    "final_brick_m": [
+      0.307110432765427,
+      0.09805047708787859,
+      0.7593631442522566
+    ],
+    "settle_drift_mm": 12.475527956050007,
+    "xy_shift_mm": 6.689327790457572,
+    "supported_at_m": null
+  },
+  "release_commanded": false,
+  "table_supported": true,
+  "controlled_placement": false,
+  "final_xyz_m": [
+    0.27795323234122715,
+    0.10817297321156825,
+    0.7248921972713611
+  ],
+  "landing_xy_error_mm": 33.56903495558228,
+  "video": {
+    "path": "round-03.mp4",
+    "frames": 502
+  },
+  "post_forward_observation": {
+    "stable_hold": true,
+    "brick_xyz_m": [
+      0.30670740067922875,
+      0.09085021618391899,
+      0.7714805432957318
+    ],
+    "drift_mm": 1.9426323075995706
+  },
+  "post_test_table_observation": {
+    "table_supported": true,
+    "xyz_m": [
+      0.27795323234122715,
+      0.10817297321156825,
+      0.7248921972713611
+    ],
+    "drift_mm": 2.070767976490326e-06
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "trial": 1,
+  "grasp": {
+    "stage": "hold",
+    "peak_rise_mm": 43.03115928861634,
+    "min_hold_rise_mm": 43.493226852598156,
+    "hold_drift_mm": 2.1918650448676584,
+    "hold_arm_variation_rad": 0.0026857514598983556,
+    "brick_xyz": [
+      0.19962302790003977,
+      0.07752815190295644,
+      0.7686085973304879
+    ],
+    "passed": true
+  },
+  "forward-70": {
+    "phase": "forward_carry",
+    "stop_reason": "completed",
+    "brick_forward_mm": 70.761,
+    "palm_forward_mm": 70.39300000000001,
+    "min_brick_rise_mm": 42.38590536463671,
+    "max_brick_relative_drift_mm": 0.9049634135955786,
+    "maximum_wrist_angle_change_deg": 0.2976118168303667,
+    "final_brick_world_m": [
+      0.269758,
+      0.077798,
+      0.76858
+    ],
+    "final_palm_world_m": [
+      0.239934,
+      0.075871,
+      0.876013
+    ],
+    "max_brick_rotation_deg": 0.5820869270529929,
+    "max_effort_nm": {
+      "arm_left_J1": 25.191709256992908,
+      "arm_left_J2": 3.660989100045402,
+      "arm_left_J3": 2.9689336064758436,
+      "arm_left_J4": 3.057563529978893,
+      "arm_left_J5": 1.1334269016779217,
+      "arm_left_J6": 0.8006589939990931,
+      "arm_left_J7": 0.30422548878325983,
+      "lh_index_dip": 0.01834727738984654,
+      "lh_index_mcp_pitch": 0.03974453473592199,
+      "lh_middle_dip": 0.06046265094584946,
+      "lh_middle_mcp_pitch": 0.12371850029004783,
+      "lh_pinky_dip": 0.0015782228099112672,
+      "lh_pinky_mcp_pitch": 0.005539377434898185,
+      "lh_ring_dip": 0.09214336981740523,
+      "lh_ring_mcp_pitch": 0.18604211029923512,
+      "lh_thumb_cmc_pitch": 0.5923124254236818,
+      "lh_thumb_cmc_yaw": 0.22114619204133135,
+      "lh_thumb_ip": 0.27341394446575507
+    },
+    "passed": true
+  },
+  "forward-50": {
+    "phase": "forward_carry",
+    "stop_reason": "brick_rotation_limit",
+    "brick_forward_mm": 40.74428925874024,
+    "palm_forward_mm": 42.20302663513461,
+    "min_brick_rise_mm": 43.68397775091404,
+    "max_brick_relative_drift_mm": 4.704222802895119,
+    "maximum_wrist_angle_change_deg": 0.3413936962827477,
+    "final_brick_world_m": [
+      0.31050028925874024,
+      0.08166232753682727,
+      0.7709539081431526
+    ],
+    "final_palm_world_m": [
+      0.2821370266351346,
+      0.07591073736913145,
+      0.8760766809402047
+    ],
+    "max_brick_rotation_deg": 18.02299037143023,
+    "max_effort_nm": {
+      "arm_left_J1": 30.004494597624216,
+      "arm_left_J2": 4.214822484448604,
+      "arm_left_J3": 2.6869780870569,
+      "arm_left_J4": 4.534075734510282,
+      "arm_left_J5": 4.512732808212036,
+      "arm_left_J6": 1.698656555361083,
+      "arm_left_J7": 1.5257879050087695,
+      "lh_index_dip": 0.03503879682761557,
+      "lh_index_mcp_pitch": 0.08203772663457976,
+      "lh_middle_dip": 0.06225935245404912,
+      "lh_middle_mcp_pitch": 0.12664340920999173,
+      "lh_pinky_dip": 0.008342787797895213,
+      "lh_pinky_mcp_pitch": 0.025617283147385095,
+      "lh_ring_dip": 0.09780002950191324,
+      "lh_ring_mcp_pitch": 0.2028171349954313,
+      "lh_thumb_cmc_pitch": 0.7064749587857548,
+      "lh_thumb_cmc_yaw": 0.34214482756688014,
+      "lh_thumb_ip": 0.33356476631984044
+    },
+    "passed": false
+  },
+  "stop": "Grasp did not pass the stability check after forward transport",
+  "video": {
+    "path": "round-01.mp4",
+    "frames": 421
+  },
+  "post_forward_observation": {
+    "stable_hold": false,
+    "brick_xyz_m": [
+      0.3092442111649557,
+      0.0888261678570015,
+      0.7726067950247076
+    ],
+    "drift_mm": 3.075000104045356
+  }
+}
